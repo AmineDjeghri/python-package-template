@@ -16,16 +16,17 @@ in `pyproject.toml`.
 
 ## Get started
 
-With Make, Bash, Git and available:
+With [just](https://just.systems), Bash, Git and uv available (install just with `uv tool install rust-just`,
+`brew install just`, `winget install Casey.Just` or `cargo install just`):
 
 ```bash
 git clone https://github.com/AmineDjeghri/python-package-template.git
 cd python-package-template
-make install-dev
-make run
+just install-dev
+just run
 ```
 
-`make help` lists all commands.
+`just help` lists all commands.
 
 ## Use the package
 
@@ -55,7 +56,7 @@ this template does not publish to a package index.
 | Publish or retry a release                       | [Release](docs/developer/5.release.md)                                                                                                     |
 | Start your own package                           | [Use this template](https://github.com/AmineDjeghri/python-package-template/generate) and [rename guide](docs/developer/6.use-template.md) |
 
-Use `make deploy-doc-local` to preview the documentation.
+Use `just deploy-doc-local` to preview the documentation.
 For a frontend/backend application, see the
 [Generative AI Project Template](https://github.com/AmineDjeghri/generative-ai-project-template).
 

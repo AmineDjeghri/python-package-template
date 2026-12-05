@@ -30,7 +30,7 @@ def test_parallel_release_builds_before_upload(run_release_recipe, build_status)
     result, events, _ = run_release_recipe(
         "release", tags={"2.0.0": "tested"}, build_status=build_status
     )
-    commands = [event[-1] for event in events if event[0] == "make"]
+    commands = [event[-1] for event in events if event[0] == "just"]
     assert commands.index("release-version") < commands.index("build-package")
     assert (result.returncode == 0) == (build_status == 0)
     assert ("release-assets" in commands) == (build_status == 0)
