@@ -2,6 +2,20 @@
 
 <!-- version list -->
 
+## v1.1.2 (2026-12-05)
+
+### Bug Fixes
+
+- Consistent justfile recipes, safe argument quoting, install docs (#123)
+  ([#123](https://github.com/AmineDjeghri/python-package-template/pull/123),
+  [`528ebae`](https://github.com/AmineDjeghri/python-package-template/commit/528ebaee7ee79d1f85deb33204d7ae49e8dbd997))
+
+### Documentation
+
+- Update docs
+  ([`9bbb6c0`](https://github.com/AmineDjeghri/python-package-template/commit/9bbb6c0506b2cb3ab3b13c7c74fd5d06168db255))
+
+
 ## v1.1.1 (2026-11-22)
 
 ### Bug Fixes
