@@ -5,6 +5,9 @@ set dotenv-load
 # Colors (just built-in constants; they work on every shell, including PowerShell)
 NC := NORMAL
 
+# Extra flags for `uv sync` (CI and the Dockerfile set UV_SYNC_FLAGS=--locked ...)
+UV_SYNC_FLAGS := env('UV_SYNC_FLAGS', '')
+
 # Projects built and released as packages (space separated)
 PACKAGE_PROJECTS := "."
 
@@ -22,7 +25,7 @@ default:
 
 alias help := default
 
-# Alias of help, kept from the Makefile
+# Show the available recipes, then report completion
 [group('help')]
 all: default
     @echo "{{ GREEN }}all complete{{ NC }}"
@@ -31,7 +34,7 @@ all: default
 # Setup
 # ============================================================================
 
-# Install uv (skipped when already present)
+# Install uv
 [group('setup')]
 [unix]
 install-uv:
@@ -47,7 +50,7 @@ install-uv:
     fi
     echo "{{ GREEN }}install-uv complete{{ NC }}"
 
-# Install uv (skipped when already present)
+# Install uv
 [group('setup')]
 [windows]
 install-uv:
@@ -58,31 +61,31 @@ install-uv:
 update-uv:
     uv self update
 
-# Install quality and docs tools without application dependencies (extra uv sync flags, e.g. --locked)
+# Install quality and docs tools without application dependencies
 [group('setup')]
-install-tools *sync_flags:
-    uv sync --only-group dev --only-group docs {{ sync_flags }}
+install-tools:
+    uv sync --only-group dev --only-group docs {{ UV_SYNC_FLAGS }}
 
-# Install release tools without application dependencies (extra uv sync flags, e.g. --locked)
+# Install release tools without application dependencies
 [group('setup')]
-install-release *sync_flags:
-    uv sync --only-group dev {{ sync_flags }}
+install-release:
+    uv sync --only-group dev {{ UV_SYNC_FLAGS }}
 
-# Install all dev dependencies and the git hooks (extra uv sync flags, e.g. --locked)
+# Install all dev dependencies
 [group('setup')]
-install-dev *sync_flags:
+install-dev:
     @echo "{{ CYAN }}=========> install-dev...{{ NC }}"
     @echo "{{ YELLOW }}=========> Installing dependencies... Development dependencies (dev & docs) will be installed by install-dev.{{ NC }}"
-    uv sync --all-groups {{ sync_flags }}
+    uv sync --all-groups {{ UV_SYNC_FLAGS }}
     @echo "{{ GREEN }}Dependencies installed.{{ NC }}"
     @just _pre-commit-install-auto
     @echo "{{ GREEN }}install-dev complete{{ NC }}"
 
-# Install prod dependencies only (extra uv sync flags, e.g. --locked)
+# Install prod dependencies only
 [group('setup')]
-install-prod *sync_flags:
+install-prod:
     @echo "{{ CYAN }}=========> Installing dependencies (PROD)...{{ NC }}"
-    uv sync {{ sync_flags }}
+    uv sync {{ UV_SYNC_FLAGS }}
     @echo "{{ GREEN }}Dependencies installed.{{ NC }}"
     @echo "{{ GREEN }}install-prod complete{{ NC }}"
 
@@ -106,7 +109,7 @@ _pre-commit-install-auto:
         just pre-commit-install || echo "{{ YELLOW }}Git hooks not installed (see the error above); fix it, then run: just pre-commit-install{{ NC }}"
     fi
 
-# Warn when the git hooks are not installed (non-fatal; skipped in CI)
+# Warn when the Git hooks are not installed (non-fatal; skipped in CI)
 [group('quality')]
 pre-commit-status:
     #!/usr/bin/env bash
@@ -120,11 +123,12 @@ pre-commit-status:
         fi
     fi
 
-# Run pre-commit checks on all files, or pass prek options: `just pre-commit --files a.py b.py`
+# Run pre-commit checks, optionally with extra options such as --files a b (install hooks separately, once)
 [group('quality')]
+[positional-arguments]
 pre-commit *args='--all-files':
     @echo "{{ CYAN }}=========> Running pre-commit...{{ NC }}"
-    uv run prek run {{ args }}
+    uv run prek run "$@"
     @echo "{{ GREEN }}pre-commit complete{{ NC }}"
 
 # Lint code with Ruff
@@ -145,7 +149,7 @@ format:
 # Run
 # ============================================================================
 
-# Run the application
+# Run the Application
 [group('run')]
 run:
     @echo "{{ CYAN }}Starting Application...{{ NC }}"
@@ -164,26 +168,32 @@ check:
     @just test-all
     @just docs-build
 
-# Run all self-contained software tests (workers, then pytest args)
+# Run all self-contained software tests
 [group('test')]
 test-local workers='4' *args: (test-unit workers args)
 
-# Run the unit tests and the built-wheel smoke (no integration tests exist yet); takes no filters
+# Run the unit tests and the built-wheel smoke (no integration tests exist yet)
 [group('test')]
+[positional-arguments]
 test-all *args:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [ -n "{{ args }}" ]; then
+    if [ "$#" -gt 0 ]; then
         echo "test-all requires the full suite; use a focused recipe (test-unit) for filters" >&2
         exit 1
     fi
     just test-local
     just test-installation
 
-# Run package unit tests with pytest (workers, then pytest args; empty selection fails)
+# Run package unit tests with pytest (N=4 workers; empty selection fails)
 [group('test')]
+[positional-arguments]
 test-unit workers='4' *args:
-    uv run pytest tests/unit --numprocesses={{ workers }} {{ args }}
+    #!/usr/bin/env bash
+    workers="$1"; shift
+    # `just test-unit -k foo`: the first word is a pytest option, not a worker count
+    if ! [[ "$workers" =~ ^([0-9]+|auto|logical)$ ]]; then set -- "$workers" "$@"; workers=4; fi
+    uv run pytest tests/unit --numprocesses="$workers" "$@"
 
 # Install the built wheel in a throwaway env and check the hello command loads
 [group('test')]
@@ -198,21 +208,21 @@ test-installation: build-package
 # Clean
 # ============================================================================
 
-# Remove all unused uv cache entries
+# Removes all unused cache entries
 [group('clean')]
 prune-uv:
     @echo "{{ CYAN }}=========> Prune uv cache...{{ NC }}"
     uv cache prune
     @echo "{{ GREEN }}prune-uv complete{{ NC }}"
 
-# Remove all entries from the uv cache directory
+# Removes all cache entries from the cache directory
 [group('clean')]
 clean-uv-cache:
     @echo "{{ CYAN }}=========> Cleaning uv cache...{{ NC }}"
     uv cache clean
     @echo "{{ GREEN }}clean-uv-cache complete{{ NC }}"
 
-# Clean up caches and temp files
+# Clean up cache and temp files
 [group('clean')]
 clean: clean-uv-cache
     #!/usr/bin/env bash
@@ -235,7 +245,7 @@ install-act:
     ./bin/act --version
     @echo "{{ GREEN }}install-act complete{{ NC }}"
 
-# Run GitHub Actions locally
+# Run Github Actions locally
 [group('ci')]
 act: install-act
     @echo "{{ CYAN }}Running Github Actions locally...{{ NC }}"
@@ -274,7 +284,7 @@ deploy-doc-local:
     uv run --no-sync properdocs serve
     @echo "{{ GREEN }}deploy-doc-local complete{{ NC }}"
 
-# Build and deploy documentation to the gh-pages branch (enable GitHub Pages on that branch first)
+# Build and deploy documentation to GitHub Pages
 [group('docs')]
 deploy-doc-gh:
     @echo "{{ CYAN }}Deploying documentation in github actions..{{ NC }}"
