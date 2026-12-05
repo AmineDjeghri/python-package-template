@@ -32,6 +32,6 @@ runs:
         INSTALL_PROFILE: ${{ inputs.profile }}
       run: |
         case "$INSTALL_PROFILE" in
-          dev|tools|release) just "install-$INSTALL_PROFILE" --locked ;;
+          dev|tools|release) UV_SYNC_FLAGS=--locked just "install-$INSTALL_PROFILE" ;;
           *) echo "Unknown dependency profile: $INSTALL_PROFILE" >&2; exit 1 ;;
         esac
