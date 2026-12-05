@@ -12,27 +12,27 @@ documentation on GitHub Pages; there is no package index. Developer docs: `docs/
 ## Commands
 
 ```bash
-make install-dev          # .venv with dev and docs tools, plus the git hooks in a checkout
-make pre-commit-install   # reinstall the git hooks if needed
-make test-all                 # required comprehensive software validation
-make pre-commit           # static hooks; make test-all remains required
-make run                  # run the example
-make build-package        # dist/ wheel + sdist
-make deploy-doc-local     # build and serve the documentation
-make release-status       # read-only preflight: branch, tree, origin sync, tag, GitHub release state
-make release-version      # build packages, semantic-release: version, CHANGELOG, tag, GitHub release (main/dev, clean, in sync)
-make release-assets       # attach dist/ to the GitHub release
-make release              # release-version + verified release-assets (manual release)
-make deploy-doc-gh        # documentation to GitHub Pages
+just install-dev          # .venv with dev and docs tools, plus the git hooks in a checkout
+just pre-commit-install   # reinstall the git hooks if needed
+just test-all                 # required comprehensive software validation
+just pre-commit           # static hooks; just test-all remains required
+just run                  # run the example
+just build-package        # dist/ wheel + sdist
+just deploy-doc-local     # build and serve the documentation
+just release-status       # read-only preflight: branch, tree, origin sync, tag, GitHub release state
+just release-version      # build packages, semantic-release: version, CHANGELOG, tag, GitHub release (main/dev, clean, in sync)
+just release-assets       # attach dist/ to the GitHub release
+just release              # release-version + verified release-assets (manual release)
+just deploy-doc-gh        # documentation to GitHub Pages
 ```
 
 ## Rules
 
-- Use the `make` targets; workflows call `make`, never re-implement a step. A manual release and
-  a GitHub Actions release run the same targets (`makefiles/release.mk`).
-- Never commit, push, tag, create a GitHub release, run `make release*` / `make deploy-doc-gh` or
+- Use the `just` targets; workflows call `just`, never re-implement a step. A manual release and
+  a GitHub Actions release run the same targets (`justfile`).
+- Never commit, push, tag, create a GitHub release, run `just release*` / `just deploy-doc-gh` or
   `gh workflow run` without asking first.
-- `make release-version` must keep its guards: branch `main` or `dev`, clean tree, in sync with
+- `just release-version` must keep its guards: branch `main` or `dev`, clean tree, in sync with
   `origin`, token from `GH_TOKEN`, then the saved `gh auth token`, then a prompt. Never print a credential.
 - Versions, tags and `CHANGELOG.md` belong to semantic-release (Conventional Commits,
   `docs/developer/3.conventions.md`): never edit `project.version` by hand.
@@ -46,8 +46,8 @@ make deploy-doc-gh        # documentation to GitHub Pages
 
 ## Required software validation
 
-`make test-all` is the required comprehensive software check for users, developers and CI.
-`make test-local` is only a focused diagnostic command. A local-only pass, integration collection,
+`just test-all` is the required comprehensive software check for users, developers and CI.
+`just test-local` is only a focused diagnostic command. A local-only pass, integration collection,
 or skipped/unavailable integration does not establish full validation. Keep coverage and artifact/runtime
 checks explicit alongside software validation. Never execute live authentication/integration without
 the user's authorization; if it was not authorized or services are unavailable, report full validation

@@ -15,5 +15,5 @@ indent_size = 2
 [*.md]
 indent_size = 4
 
-[{Makefile,*.mk}]
-indent_style = tab
+[{justfile,*.just}]
+indent_size = 4

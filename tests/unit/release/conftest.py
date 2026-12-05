@@ -47,18 +47,18 @@ def run_release_recipe(tmp_path, write_project):
     write_project(tmp_path)
     binary = tmp_path / "bin"
     binary.mkdir()
-    for name in ("git", "uv", "gh", "make"):
+    for name in ("git", "uv", "gh", "just"):
         executable = binary / name
         executable.write_text(
             f"#!{sys.executable}\n"
             + (Path(__file__).parent / "fixtures/release_command.py").read_text()
         )
         executable.chmod(0o755)
-    source = (ROOT / "makefiles/release.mk").read_text()
-    for name in ("release-version", "release-assets", "release"):
-        source = source.replace(f"\n{name}:", f"\nfixture-{name}:")
-    makefile = tmp_path / "fixture.mk"
-    makefile.write_text(source)
+    justfile = tmp_path / "justfile"
+    shutil.copyfile(ROOT / "justfile", justfile)
+    real_just = shutil.which("just")
+    if real_just is None:
+        pytest.fail("just is required to run the release recipe tests (uv tool install rust-just)")
 
     def run(target="release-version", **configuration):
         calls = tmp_path / "calls.jsonl"
@@ -77,17 +77,7 @@ def run_release_recipe(tmp_path, write_project):
             "RELEASE_TEST_CALLS": str(calls),
         }
         result = subprocess.run(
-            [
-                "/usr/bin/make",
-                "--no-print-directory",
-                "-j4",
-                "-f",
-                str(makefile),
-                f"fixture-{target}",
-                f"UV={binary / 'uv'}",
-                f"MAKE={binary / 'make'}",
-                "PACKAGE_PROJECTS=.",
-            ],
+            [real_just, "--justfile", str(justfile), "--working-directory", str(tmp_path), target],
             cwd=tmp_path,
             env=env,
             text=True,

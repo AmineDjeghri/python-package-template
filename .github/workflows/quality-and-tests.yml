@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: |
           echo "::group::Pre-commit output"
-          make pre-commit
+          just pre-commit
           echo "::endgroup::"
 
 
@@ -61,12 +61,12 @@ jobs:
       - name: Install Python Dependencies
         uses: $/.github/actions/install-python-deps
 
-      - name: make test-all
+      - name: just test-all
         id: software
         shell: bash
         run: |
           echo "::group::Tests output"
-          make test-all
+          just test-all
           echo "::endgroup::"
 
       - name: Report comprehensive validation status
@@ -77,5 +77,5 @@ jobs:
           if [ "$SOFTWARE_RESULT" = success ]; then
             echo 'All existing software suites passed. This template has no integration suite yet.' >> "$GITHUB_STEP_SUMMARY"
           else
-            echo 'Full software validation is incomplete: make test-all failed or did not run. A focused/local-only pass is insufficient.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Full software validation is incomplete: just test-all failed or did not run. A focused/local-only pass is insufficient.' >> "$GITHUB_STEP_SUMMARY"
           fi

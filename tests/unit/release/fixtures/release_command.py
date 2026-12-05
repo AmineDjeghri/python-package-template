@@ -61,7 +61,7 @@ elif command == "gh":
         sys.exit(configuration.get("view_status", 0))
     if arguments[:2] == ["release", "upload"]:
         sys.exit(configuration.get("upload_status", 0))
-elif command == "make":
+elif command == "just":
     sys.exit(configuration.get("build_status", 0) if "build-package" in arguments else 0)
 else:
     raise RuntimeError(f"Unexpected mock executable: {command}")
