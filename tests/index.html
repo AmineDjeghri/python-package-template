@@ -705,14 +705,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../docs/developer/6.fork/" class="md-nav__link">
+      <a href="../docs/developer/6.use-template/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Fork
+    6. Use this template
   
 
     
@@ -1160,18 +1160,18 @@
 </span></code></pre></div>
 <h2 id="run-checks">Run checks<a class="headerlink" href="#run-checks" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Prepare the locked development tools with <code>make install-dev</code>.</li>
-<li>Run <code>make test-all</code> for every existing software test, using four pytest workers by default.</li>
-<li>Run <code>make pre-commit</code> for static hooks and strict docs, or <code>make check</code> for hooks and software tests.</li>
-<li>Use <code>make docs-build</code> independently when checking documentation.</li>
-<li>Run <code>make build-package</code> separately when artifact inputs change; synthetic test artifacts do not
+<li>Prepare the locked development tools with <code>just install-dev</code>.</li>
+<li>Run <code>just test-all</code> for every existing software test, using four pytest workers by default.</li>
+<li>Run <code>just pre-commit</code> for static hooks and strict docs, or <code>just check</code> for hooks and software tests.</li>
+<li>Use <code>just docs-build</code> independently when checking documentation.</li>
+<li>Run <code>just build-package</code> separately when artifact inputs change; synthetic test artifacts do not
    prove a real wheel installs or runs.</li>
 </ol>
-<p><code>make test-unit ARGS="-k release"</code> selects a focused diagnostic run. <code>make test-all</code> rejects filters.
+<p><code>just test-unit 4 -k release</code> (workers first, then pytest args) selects a focused diagnostic run. <code>just test-all</code> rejects filters.
 Release tests execute isolated command substitutes; they never publish or mutate this checkout.
 Package tests import settings from temporary working directories and do not load local credentials.</p>
 <p>There is no integration suite yet. Add <code>tests/integration/</code> and include its real tests in
-<code>make test-all</code> when one exists. Report coverage and artifact/runtime checks separately; coverage
+<code>just test-all</code> when one exists. Report coverage and artifact/runtime checks separately; coverage
 instrumentation is not currently configured. See the <a href="../docs/developer/4.testing/">testing guide</a>.</p>
 
 

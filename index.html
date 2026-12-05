@@ -703,14 +703,14 @@
   
   
     <li class="md-nav__item">
-      <a href="docs/developer/6.fork/" class="md-nav__link">
+      <a href="docs/developer/6.use-template/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Fork
+    6. Use this template
   
 
     
@@ -1166,13 +1166,14 @@
 generated API docs and Conventional Commit releases. Supported Python versions: <code>requires-python</code>
 in <code>pyproject.toml</code>.</p>
 <h2 id="get-started">Get started<a class="headerlink" href="#get-started" title="Permanent link">&para;</a></h2>
-<p>With Make, Bash, Git and available:</p>
+<p>With <a href="https://just.systems">just</a>, Bash, Git and uv available (install just with <code>uv tool install rust-just</code>,
+<code>brew install just</code>, <code>winget install Casey.Just</code> or <code>cargo install just</code>):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/AmineDjeghri/python-package-template.git
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>python-package-template
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>make<span class="w"> </span>install-dev
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>make<span class="w"> </span>run
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>install-dev
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>just<span class="w"> </span>run
 </span></code></pre></div>
-<p><code>make help</code> lists all commands.</p>
+<p><code>just help</code> lists all commands.</p>
 <h2 id="use-the-package">Use the package<a class="headerlink" href="#use-the-package" title="Permanent link">&para;</a></h2>
 <p>Download a wheel from this repository's GitHub Releases, then install that file:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;/path/to/python_package_template-&lt;version&gt;-py3-none-any.whl&quot;</span>
@@ -1214,11 +1215,11 @@ this template does not publish to a package index.</p>
 </tr>
 <tr>
 <td>Start your own package</td>
-<td><a href="docs/developer/6.fork/">Fork this template</a></td>
+<td><a href="https://github.com/AmineDjeghri/python-package-template/generate">Use this template</a> and <a href="docs/developer/6.use-template/">rename guide</a></td>
 </tr>
 </tbody>
 </table>
-<p>Use <code>make deploy-doc-local</code> to preview the documentation.
+<p>Use <code>just deploy-doc-local</code> to preview the documentation.
 For a frontend/backend application, see the
 <a href="https://github.com/AmineDjeghri/generative-ai-project-template">Generative AI Project Template</a>.</p>
 <p>Created by <a href="https://github.com/AmineDjeghri">Amine Djeghri</a>.</p>
