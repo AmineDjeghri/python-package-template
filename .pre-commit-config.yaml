@@ -42,13 +42,13 @@ repos:
       - id: detect-secrets
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.0
+    rev: v4.20.1
     hooks:
       - id: commitizen
         stages: [ commit-msg ]
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.9
+    rev: 0.13.10
     hooks:
       # Update the uv lockfile
       - id: uv-lock
