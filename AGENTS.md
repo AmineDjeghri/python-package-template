@@ -29,7 +29,9 @@ just deploy-doc-gh        # documentation to GitHub Pages
 ## Rules
 
 - Use the `just` targets; workflows call `just`, never re-implement a step. A manual release and
-  a GitHub Actions release run the same targets (`justfile`).
+  a GitHub Actions release run the same targets (`justfiles/release.just` and `scripts/release.sh`).
+- Recipes live in `justfiles/<group>.just`, one file per `[group]`; `justfile` holds the settings,
+  variables and imports.
 - Never commit, push, tag, create a GitHub release, run `just release*` / `just deploy-doc-gh` or
   `gh workflow run` without asking first.
 - `just release-version` must keep its guards: branch `main` or `dev`, clean tree, in sync with

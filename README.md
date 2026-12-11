@@ -28,6 +28,10 @@ just run
 
 `just help` lists all commands.
 
+Each `just` invocation exports values from the optional `.env` in the repository root,. Exported shell or CI values take precedence. File edits apply to the
+next invocation; restart long-running commands to refresh exported values.
+See [Setup](docs/developer/1.setup.md#repository-environment).
+
 ## Use the package
 
 Download a wheel from this repository's GitHub Releases, then install that file:

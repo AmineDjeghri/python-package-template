@@ -44,6 +44,7 @@ def run_release_recipe(tmp_path, write_project):
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     shutil.copyfile(ROOT / "scripts/release_artifacts.py", scripts / "release_artifacts.py")
+    shutil.copyfile(ROOT / "scripts/release.sh", scripts / "release.sh")
     write_project(tmp_path)
     binary = tmp_path / "bin"
     binary.mkdir()
@@ -56,6 +57,7 @@ def run_release_recipe(tmp_path, write_project):
         executable.chmod(0o755)
     justfile = tmp_path / "justfile"
     shutil.copyfile(ROOT / "justfile", justfile)
+    shutil.copytree(ROOT / "justfiles", tmp_path / "justfiles")
     real_just = shutil.which("just")
     if real_just is None:
         pytest.fail("just is required to run the release recipe tests (uv tool install rust-just)")
